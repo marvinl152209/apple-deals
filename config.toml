@@ -1,0 +1,80 @@
+# ===========================================================
+#  Einstellungen für den eBay.de Apple-Auktions-Scanner
+#  Alles hier kannst du jederzeit anpassen (auch direkt auf GitHub im Browser).
+# ===========================================================
+
+[allgemein]
+# Nur Auktionen melden, die innerhalb der nächsten X Stunden enden
+endet_innerhalb_stunden = 6
+# Hauptmeldung ("Jetzt bieten!"), wenn die Auktion in weniger als X Minuten endet.
+# Muss größer sein als der Abstand zwischen zwei Suchläufen (Standard: alle 30 Min).
+letzter_aufruf_minuten = 75
+# Zusätzlich schon Stunden vorher melden? Achtung: Viele Auktionen starten bei 1 €,
+# die sehen Stunden vorher alle wie Schnäppchen aus -> viele Meldungen.
+vorab_melden = false
+# Mindestgewinn in Euro, damit ein Angebot gemeldet wird
+mindestgewinn_eur = 50
+# Mindestgewinn in Prozent vom Einkaufspreis (beides muss erfüllt sein)
+mindestgewinn_prozent = 15
+
+[verkaeufer]
+# Verkäufer mit schlechter Bewertung ignorieren
+min_bewertung_prozent = 97.0
+min_bewertungen_anzahl = 5
+
+[gebuehren]
+# Kosten beim WEITERVERKAUF:
+# Privat auf eBay.de: 0 % Verkaufsgebühr. Gewerblich: ca. 11 %.
+verkaufsgebuehr_prozent = 0.0
+verkaufsgebuehr_fix_eur = 0.0
+# Versandkosten, die du beim Weiterverkauf selbst trägst (versichertes Paket)
+versand_weiterverkauf_eur = 6.0
+# Sicherheitsabschlag auf den geschätzten Wiederverkaufswert (Puffer für Verhandlung, Mängel usw.)
+sicherheitsabschlag_prozent = 5.0
+
+[bewertung]
+# Wiederverkaufswert = dieses Perzentil der vergleichbaren Sofortkauf-Angebote.
+# 30 = eher vorsichtig (günstigere Angebote der Konkurrenz zählen stärker).
+perzentil = 30
+# Mindestanzahl vergleichbarer Angebote, sonst gilt die Schätzung als zu unsicher
+min_vergleichsangebote = 4
+# Wie lange eine Preisschätzung gespeichert bleibt (spart API-Abfragen)
+cache_stunden = 12
+
+[ausschluss]
+# Wörter im Titel, die zum Ausschluss führen (Kleinschreibung egal)
+woerter = [
+  "defekt", "def.", "bastler", "ersatzteil", "icloud", "gesperrt", "aktivierungssperre",
+  "blacklist", "simlock", "ohne funktion", "für teile", "fuer teile", "wasserschaden",
+  "display gebrochen", "displaybruch", "gebrochen", "kaputt", "bitte lesen", "lesen!",
+  "attrappe", "dummy", "nur karton", "leerer karton", "ovp leer", "nur ovp", "nur verpackung",
+  "face id defekt", "faceid defekt", "touch id defekt", "mdm", "remote management",
+  "logic board", "mainboard", "ohne akku", "ohne display", "konvolut", "suche ",
+]
+
+# ---------------- Suchen ----------------
+# kategorie = eBay.de-Kategorie-ID, max_preis = aktuelles Gebot in €
+
+[[suche]]
+name = "iPhone"
+begriff = "iPhone"
+kategorie = "9355"      # Handys & Smartphones
+max_preis = 1300
+
+[[suche]]
+name = "iPad"
+begriff = "iPad"
+kategorie = "171485"    # Tablets & eBook-Reader
+max_preis = 1300
+
+[[suche]]
+name = "MacBook"
+begriff = "MacBook"
+kategorie = "111422"    # Apple Notebooks
+max_preis = 2500
+
+[[suche]]
+name = "Apple Watch"
+begriff = "Apple Watch"
+kategorie = "178893"    # Smartwatches
+max_preis = 800
